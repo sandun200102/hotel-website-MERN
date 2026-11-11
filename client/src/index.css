@@ -386,3 +386,21 @@ html, body { overflow-x: clip; }
   .hero .booking-bar.booking-glass-card { background: rgba(22,48,39,.94) !important; }
   .site-header .mobile-menu.mobile-liquid-menu { background: rgba(22,48,39,.97) !important; }
 }
+
+/* Desktop navbar readability and balanced item spacing */
+@media (min-width: 1101px) {
+  .desktop-nav { gap: clamp(22px, 2.2vw, 38px); }
+  .desktop-nav a { font-size: 14px; font-weight: 500; white-space: nowrap; }
+}
+@media (min-width: 801px) and (max-width: 1100px) {
+  .desktop-nav { gap: 16px; }
+  .desktop-nav a { font-size: 12.5px; font-weight: 500; white-space: nowrap; }
+}
+/* Menu glass opacity and blur stay constant when open; the page is scroll-locked. */
+@media (max-width: 800px) {
+  .site-header .mobile-menu.mobile-liquid-menu {
+    -webkit-backdrop-filter: blur(9px) saturate(130%) !important;
+    backdrop-filter: blur(9px) saturate(130%) !important;
+    background: rgba(17, 40, 32, 0.24) !important;
+  }
+}
