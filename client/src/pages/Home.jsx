@@ -12,8 +12,29 @@ import { img } from '../lib/data';
 export default function Home({ site, slide, setSlide, dates, setDates, onBook, onLightbox }) {
 const s=site.settings; const rooms=site.rooms; const gallery=site.media.some(m=>m.type==='image')?site.media.filter(m=>m.type==='image').map(m=>m.url):[img.hero,img.pool,img.about,img.garden,img.dining]; const slides=[s.hero_image||img.hero,img.pool,img.garden];
 return <>
-<section id="home" className="hero"><div className="hero-slides">{slides.map((url,i)=><div key={i} className={'hero-slide '+(i===slide?'active':'')} style={{backgroundImage:`url("${url}")`}}/>)}{s.hero_video&&<video className="hero-video" src={s.hero_video} autoPlay muted loop playsInline/>}</div><div className="hero-shade"/><div className="hero-inner"><div className="hero-copy"><div className="eyebrow light"><span/> A SRI LANKAN HERITAGE HOTEL <span/></div><h1>{s.hero_title||'Where Heritage Meets Luxury'}</h1><p>{s.hero_subtitle||'Experience timeless Sri Lankan charm with modern comfort in a serene tropical setting.'}</p><a href="/about" className="watch-link"><span className="play-circle"><Play size={15} fill="currentColor"/></span> Discover Our Story</a></div></div><div className="hero-arrows"><button aria-label="Previous slide" onClick={()=>setSlide((slide+2)%3)}><ChevronLeft/></button><button aria-label="Next slide" onClick={()=>setSlide((slide+1)%3)}><ChevronRight/></button></div><div className="hero-dots">{slides.map((_,i)=><button aria-label={'Go to slide '+(i+1)} className={slide===i?'active':''} onClick={()=>setSlide(i)} key={i}/>)}</div><div className="booking-bar booking-glass-card"><label><CalendarDays/><span><small>Check-in</small><input type="date" aria-label="Check-in date" min={new Date().toISOString().slice(0,10)} value={dates.check_in} onChange={e=>setDates({...dates,check_in:e.target.value})}/></span></label><label><CalendarDays/><span><small>Check-out</small><input type="date" aria-label="Check-out date" min={dates.check_in||new Date().toISOString().slice(0,10)} value={dates.check_out} onChange={e=>setDates({...dates,check_out:e.target.value})}/></span></label><label><Users/><span><small>Guests</small><select aria-label="Guests" value={dates.guests} onChange={e=>setDates({...dates,guests:e.target.value})}>{[1,2,3,4,5,6,7,8].map(n=><option value={n} key={n}>{n} {n===1?'Guest':'Guests'}</option>)}</select></span></label><button className="gold-btn check-btn" onClick={()=>onBook()}>Check Availability <ArrowRight size={17}/></button></div></section>
-<div className="amenities" aria-label="Hotel highlights"><div><Landmark/><span>Colonial Heritage<br/>Architecture</span></div><div><UtensilsCrossed/><span>Authentic<br/>Sri Lankan Cuisine</span></div><div><Leaf/><span>Tropical<br/>Gardens</span></div><div><Waves/><span>Swimming<br/>Pool</span></div><div><Flower2/><span>Ayurveda<br/>Wellness</span></div></div>
+<section id="home" className="hero"><div className="hero-slides">{slides.map((url,i)=><div key={i} className={'hero-slide '+(i===slide?'active':'')} style={{backgroundImage:`url("${url}")`}}/>)}{s.hero_video&&<video className="hero-video" src={s.hero_video} autoPlay muted loop playsInline/>}</div><div className="hero-shade"/><div className="hero-inner"><div className="hero-copy"><div className="eyebrow light"><span/> A SRI LANKAN HERITAGE HOTEL <span/></div><h1>{s.hero_title||'Where Heritage Meets Luxury'}</h1><p>{s.hero_subtitle||'Experience timeless Sri Lankan charm with modern comfort in a serene tropical setting.'}</p></div><a href="/about" className="watch-link hero-story-btn"><span className="play-circle"><Play size={15} fill="currentColor"/></span> Discover Our Story</a></div><div className="hero-arrows"><button aria-label="Previous slide" onClick={()=>setSlide((slide+2)%3)}><ChevronLeft/></button><button aria-label="Next slide" onClick={()=>setSlide((slide+1)%3)}><ChevronRight/></button></div><div className="hero-dots">{slides.map((_,i)=><button aria-label={'Go to slide '+(i+1)} className={slide===i?'active':''} onClick={()=>setSlide(i)} key={i}/>)}</div><div className="booking-bar booking-glass-card"><label><CalendarDays/><span><small>Check-in</small><input type="date" aria-label="Check-in date" min={new Date().toISOString().slice(0,10)} value={dates.check_in} onChange={e=>setDates({...dates,check_in:e.target.value})}/></span></label><label><CalendarDays/><span><small>Check-out</small><input type="date" aria-label="Check-out date" min={dates.check_in||new Date().toISOString().slice(0,10)} value={dates.check_out} onChange={e=>setDates({...dates,check_out:e.target.value})}/></span></label><label><Users/><span><small>Guests</small><select aria-label="Guests" value={dates.guests} onChange={e=>setDates({...dates,guests:e.target.value})}>{[1,2,3,4,5,6,7,8].map(n=><option value={n} key={n}>{n} {n===1?'Guest':'Guests'}</option>)}</select></span></label><button className="gold-btn check-btn" onClick={()=>onBook()}>Check Availability <ArrowRight size={17}/></button></div></section>
+<section className="hotel-highlights" aria-label="Hotel highlights">
+  <div className="amenities features-desktop">
+    <div><Landmark/><span>Colonial Heritage<br/>Architecture</span></div>
+    <div><UtensilsCrossed/><span>Authentic<br/>Sri Lankan Cuisine</span></div>
+    <div><Leaf/><span>Tropical<br/>Gardens</span></div>
+    <div><Waves/><span>Swimming<br/>Pool</span></div>
+    <div><Flower2/><span>Ayurveda<br/>Wellness</span></div>
+  </div>
+  <div className="features-mobile" aria-label="Hotel highlights">
+    <div className="features-track">
+      {[0, 1].map(copy => (
+        <div className="features-group" key={copy} aria-hidden={copy === 1 ? 'true' : undefined}>
+          <div className="feature-item"><Landmark/><span>Colonial Heritage Architecture</span></div>
+          <div className="feature-item"><UtensilsCrossed/><span>Authentic Sri Lankan Cuisine</span></div>
+          <div className="feature-item"><Leaf/><span>Tropical Gardens</span></div>
+          <div className="feature-item"><Waves/><span>Swimming Pool</span></div>
+          <div className="feature-item"><Flower2/><span>Ayurveda Wellness</span></div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
 <About />
 <Rooms rooms={rooms} onBook={onBook} />
 <Dining />
