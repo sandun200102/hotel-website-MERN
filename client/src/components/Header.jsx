@@ -1,0 +1,6 @@
+import React, { useEffect, useState } from 'react';
+import { Menu, X, ArrowRight, ArrowUpRight, CalendarDays, Users, MapPin, Instagram, Facebook, LogOut, Plus, Trash2, Upload, Play, ChevronLeft, ChevronRight, BedDouble, Flower2, Waves, Leaf, Landmark, UtensilsCrossed, Star, Check, Mail, Phone } from 'lucide-react';
+export default function Header({ scrolled, isHome, menu, setMenu, onBook }) {
+return <><header className={'site-header '+((scrolled || !isHome)?'scrolled solid-header':'')}><div className="nav-inner"><a href="/" className="brand"><Landmark size={31} strokeWidth={1.3}/><span className="brand-name">The Heritage Inn<small>SRI LANKA</small></span></a><nav className="desktop-nav">{['Home','About','Rooms','Dining','Experiences','Gallery','Contact'].map(x=><a key={x} href={x==='Home'?'/':'/'+x.toLowerCase()}>{x}</a>)}</nav><button className="gold-btn nav-book" onClick={()=>onBook()}><CalendarDays size={16}/> Book Now</button><button className="mobile-toggle" aria-label="Toggle menu" onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button></div>{menu&&<div className="mobile-menu">{['Home','About','Rooms','Dining','Experiences','Gallery','Contact'].map(x=><a key={x} onClick={()=>setMenu(false)} href={x==='Home'?'/':'/'+x.toLowerCase()}>{x}</a>)}<button onClick={()=>{onBook();setMenu(false)}}>Book Now</button></div>}</header>
+</>;
+}
