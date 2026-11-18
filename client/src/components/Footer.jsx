@@ -34,6 +34,24 @@ export default function Footer() {
         </a>
         <a href="/admin">Admin Login</a>
       </div>
+      <div className="footer-extra">
+  <nav className="footer-links" aria-label="Discover Queenswood Cottage">
+    <h4>Discover</h4>
+    <a href="/dining">Dining</a>
+    <a href="/experiences">Experiences</a>
+  </nav>
+
+  <nav className="footer-links" aria-label="Hotel location">
+    <h4>Find Us</h4>
+    <a
+      href="https://www.google.com/maps/search/?api=1&query=Queenswood+Cottage+124%2F1+Badulla+Road+Nuwara+Eliya"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      View on Google Maps ↗
+    </a>
+  </nav>
+</div>
 
       <div className="footer-bottom">
         <span>© {new Date().getFullYear()} Queenswood Cottage.</span>

@@ -1489,3 +1489,154 @@ html, body { overflow-x: clip; }
     top: 40px;
   }
 }
+.room-showcase {
+  --showcase-height: 100svh;
+  height: calc(var(--showcase-height) * var(--showcase-count));
+  background: #171610;
+}
+
+.room-showcase-frame {
+  position: sticky;
+  top: 0;
+  height: var(--showcase-height);
+  overflow: hidden;
+  isolation: isolate;
+  color: #fff;
+}
+
+.room-showcase-track,
+.room-showcase-track > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.room-showcase-track {
+  z-index: 0;
+}
+
+.room-showcase-track > img {
+  display: block;
+  object-fit: cover;
+  object-position: center;
+}
+
+.room-showcase-track > img:not(:first-child) {
+  transform: translateY(100%);
+}
+
+.room-showcase-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    rgb(0 0 0 / 52%),
+    rgb(0 0 0 / 24%)
+  );
+}
+
+.room-showcase-copy {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 24px clamp(44px, 7vw, 100px);
+  gap: 22px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.room-showcase-copy a {
+  pointer-events: auto;
+}
+
+.room-showcase-copy h2 {
+  max-width: 22ch;
+  margin: 0;
+  color: #fff;
+  font-size: clamp(29px, 5vw, 68px);
+  font-weight: 400;
+  line-height: 1.08;
+  text-shadow: 0 2px 16px rgb(0 0 0 / 45%);
+}
+
+.room-showcase-copy a {
+  padding: 11px 30px;
+  border: 1px solid #fff;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 25%);
+  color: #fff;
+  text-decoration: none;
+  pointer-events: auto;
+}
+
+.room-showcase-copy a:hover,
+.room-showcase-copy a:focus-visible {
+  background: #fff;
+  color: #171610;
+}
+
+.room-showcase-controls {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  right: clamp(4px, 2vw, 28px);
+  transform: translateY(-50%);
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+}
+
+.room-showcase-controls button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+
+.room-showcase-controls button:disabled {
+  opacity: .35;
+  cursor: default;
+}
+
+.room-showcase-indicator {
+  position: relative;
+  width: 2px;
+  height: clamp(64px, 14svh, 120px);
+  background: rgb(255 255 255 / 35%);
+}
+
+.room-showcase-indicator span {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  background: #fff;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .room-showcase-track > img {
+    transition: transform 180ms ease-out;
+  }
+}
+.footer-extra {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  padding-top: 24px;
+  border-top: 1px solid rgb(255 255 255 / 14%);
+}
