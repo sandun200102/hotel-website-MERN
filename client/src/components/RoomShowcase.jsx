@@ -1,16 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
-import { img } from '../lib/data';
 
-const fallbackImages = [img.about, img.hero, img.garden];
+const images = [
+  '/showcase/image1.png',
+  '/showcase/image2.png',
+  '/showcase/image3.png',
+];
 
-export default function RoomShowcase({ rooms }) {
+export default function RoomShowcase() {
   const section = useRef(null);
   const frame = useRef(null);
   const track = useRef(null);
   const [active, setActive] = useState(0);
-  const roomImages = [...new Set(rooms.map(room => room.image_url).filter(Boolean))];
-  const images = [...new Set([...roomImages, ...fallbackImages])].slice(0, 3);
 
   useEffect(() => {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -45,7 +46,7 @@ export default function RoomShowcase({ rooms }) {
       window.removeEventListener('resize', scheduleUpdate);
       reducedMotion.removeEventListener('change', scheduleUpdate);
     };
-  }, [images.length]);
+  }, []);
 
   function goToImage(index) {
     const bounds = section.current.getBoundingClientRect();
@@ -67,9 +68,9 @@ export default function RoomShowcase({ rooms }) {
           {images.map(url => <img key={url} src={url} alt="" decoding="async" />)}
         </div>
         <div className="room-showcase-copy">
-          <h2 id="room-showcase-title">Rooms &amp; Suites at Queenswood Cottage</h2>
-          <a href="/rooms">Explore</a>
-        </div>
+  <h2 id="room-showcase-title">A Glimpse of Queenswood Cottage</h2>
+  <a href="/gallery">Explore</a>
+</div>
         <div className="room-showcase-controls" role="group" aria-label="Room images">
           <button type="button" aria-label="Previous image" disabled={active === 0}
             onClick={() => goToImage(active - 1)}><ChevronUp size={22} /></button>

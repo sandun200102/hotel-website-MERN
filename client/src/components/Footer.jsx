@@ -1,3 +1,44 @@
-import React, { useEffect, useState } from 'react';
-import { Menu, X, ArrowRight, ArrowUpRight, CalendarDays, Users, MapPin, Instagram, Facebook, LogOut, Plus, Trash2, Upload, Play, ChevronLeft, ChevronRight, BedDouble, Flower2, Waves, Leaf, UtensilsCrossed, Star, Check, Mail, Phone } from 'lucide-react';
-export default function Footer() {return <footer id="contact" className="footer"><div><a className="footer-brand" href="/"><img className="footer-logo" src="/queenswood-cottage-logo.png" alt="Queenswood Cottage" loading="lazy"/></a><p>Sri Lankan charm, meaningful moments,<br/>and unforgettable hospitality.</p></div><div><h4>EXPLORE</h4><a href="/about">Our Story</a><a href="/rooms">Rooms & Suites</a><a href="/gallery">Gallery</a></div><div><h4>CONTACT</h4><p>Sri Lanka</p><p>Contact details can be updated for your hotel.</p><a href="/admin">Admin Login</a></div><div className="footer-bottom">© {new Date().getFullYear()} Queenswood Cottage.<br/>Designed and developed by Silicon Radon Networks</div></footer>;}
+export default function Footer() {
+  return (
+    <footer id="contact" className="footer">
+      <div className="footer-brand">
+        <a href="/">
+          <img
+            className="footer-logo"
+            src="/queenswood-cottage-logo.png"
+            alt="Queenswood Cottage home"
+            loading="lazy"
+          />
+        </a>
+        <p className="footer-description">
+          Set in the hills of Nuwara Eliya, Queenswood Cottage welcomes you
+          with cosy timber rooms and warm Sri Lankan hospitality. Start the
+          day on the veranda, take a stroll through the garden, and return
+          to the cottage for a quiet evening after exploring the town.
+        </p>
+      </div>
+
+      <nav className="footer-links" aria-label="Explore Queenswood Cottage">
+        <h4>Explore</h4>
+        <a href="/about">Our Story</a>
+        <a href="/rooms">Rooms &amp; Suites</a>
+        <a href="/gallery">Gallery</a>
+      </nav>
+
+      <div className="footer-links">
+        <h4>Contact</h4>
+        <p>124/1 Badulla Road, Nuwara Eliya, Sri Lanka</p>
+        <a href="tel:+94522222000">+94 52 222 2000</a>
+        <a href="mailto:queenswoodcottage@gmail.com">
+          queenswoodcottage@gmail.com
+        </a>
+        <a href="/admin">Admin Login</a>
+      </div>
+
+      <div className="footer-bottom">
+        <span>© {new Date().getFullYear()} Queenswood Cottage.</span>
+        <span>Designed and developed by Silicon Radon Networks</span>
+      </div>
+    </footer>
+  );
+}
