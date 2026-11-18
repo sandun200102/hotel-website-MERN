@@ -24,10 +24,10 @@ return <>
   aria-hidden="true"
   onPlaying={event => event.currentTarget.classList.add('is-playing')}
   onError={event => event.currentTarget.classList.remove('is-playing')}
-/><div className="hero-shade"/><div className="hero-inner"><div className="hero-copy"><h1>
+/><div className="hero-shade"/><div className="hero-inner"><div className="hero-copy"><div className="eyebrow light"><span/> Welcome to <span/></div><h1>
   {s.hero_title?.trim() && s.hero_title.trim() !== 'Welcome to Queenswood Cottage'
     ? s.hero_title
-    : <>Welcome to<br />Queenswood<br />Cottage</>}
+    : <>Queenswood<br />Cottage</>}
 </h1><p>{s.hero_subtitle||'Experience timeless Sri Lankan charm with modern comfort in a serene tropical setting.'}</p></div></div><div className="booking-bar booking-glass-card"><label><CalendarDays/><span><small>Check-in</small><input type="date" aria-label="Check-in date" min={new Date().toISOString().slice(0,10)} value={dates.check_in} onChange={e=>setDates({...dates,check_in:e.target.value})}/></span></label><label><CalendarDays/><span><small>Check-out</small><input type="date" aria-label="Check-out date" min={dates.check_in||new Date().toISOString().slice(0,10)} value={dates.check_out} onChange={e=>setDates({...dates,check_out:e.target.value})}/></span></label><label><Users/><span><small>Guests</small><select aria-label="Guests" value={dates.guests} onChange={e=>setDates({...dates,guests:e.target.value})}>{[1,2,3,4,5,6,7,8].map(n=><option value={n} key={n}>{n} {n===1?'Guest':'Guests'}</option>)}</select></span></label><button className="gold-btn check-btn" onClick={()=>onBook()}>Check Availability <ArrowRight size={17}/></button></div></section>
 <section className="hotel-highlights" aria-label="Hotel highlights">
   <div className="amenities features-desktop">

@@ -1483,4 +1483,9 @@ html, body { overflow-x: clip; }
   #home .hero-copy .eyebrow {
     font-size: 9px;
   }
+}@media (min-width: 801px) {
+  #home .hero-copy {
+    position: relative;
+    top: 40px;
+  }
 }
