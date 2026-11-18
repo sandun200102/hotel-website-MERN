@@ -22,7 +22,6 @@ function App() {
   const [menu, setMenu] = useState(false);
   const [book, setBook] = useState(false);
   const [notice, setNotice] = useState('');
-  const [slide, setSlide] = useState(0);
   const [lightbox, setLightbox] = useState(null);
   const [scrolled, setScrolled] = useState(false);
   const [dates, setDates] = useState({ check_in: '', check_out: '', guests: 2 });
@@ -35,10 +34,6 @@ function App() {
     handler();
     window.addEventListener('scroll', handler, { passive: true });
     return () => window.removeEventListener('scroll', handler);
-  }, []);
-  useEffect(() => {
-    const timer = setInterval(() => setSlide(current => (current + 1) % 3), 6500);
-    return () => clearInterval(timer);
   }, []);
 
   const submit = async event => {
@@ -62,7 +57,7 @@ function App() {
     ? site.media.filter(m => m.type === 'image').map(m => m.url)
     : [img.hero, img.exterior, img.about, img.garden, img.dining, ...fallbackRooms.map(r => r.image_url)];
   const pages = {
-    '/': <Home site={site} slide={slide} setSlide={setSlide} dates={dates} setDates={setDates} onBook={onBook} onLightbox={setLightbox} />,
+    '/': <Home site={site} dates={dates} setDates={setDates} onBook={onBook} onLightbox={setLightbox} />,
     '/about': <About />,
     '/rooms': <Rooms rooms={site.rooms} onBook={onBook} />,
     '/dining': <Dining />,

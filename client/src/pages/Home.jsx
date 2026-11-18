@@ -1,6 +1,6 @@
 import GoogleReviews from '../components/GoogleReviews';
 import React, { useEffect, useState } from 'react';
-import { Menu, X, ArrowRight, ArrowUpRight, CalendarDays, Users, MapPin, Instagram, Facebook, LogOut, Plus, Trash2, Upload, Play, ChevronLeft, ChevronRight, BedDouble, Flower2, Waves, Leaf, Landmark, UtensilsCrossed, Star, Check, Mail, Phone } from 'lucide-react';
+import { Menu, X, ArrowRight, ArrowUpRight, CalendarDays, Users, MapPin, Instagram, Facebook, LogOut, Plus, Trash2, Upload, Play, BedDouble, Flower2, Waves, Leaf, Landmark, UtensilsCrossed, Star, Check, Mail, Phone } from 'lucide-react';
 import Reveal from '../components/Reveal';
 import RoomShowcase from '../components/RoomShowcase';
 import About from './About';
@@ -10,10 +10,21 @@ import Experiences from './Experiences';
 import Gallery from './Gallery';
 import { img } from '../lib/data';
 
-export default function Home({ site, slide, setSlide, dates, setDates, onBook, onLightbox }) {
-const s=site.settings; const rooms=site.rooms; const gallery=site.media.some(m=>m.type==='image')?site.media.filter(m=>m.type==='image').map(m=>m.url):[img.hero,img.exterior,img.about,img.garden,img.dining]; const slides=[s.hero_image||img.hero,img.exterior,img.garden];
+export default function Home({ site, dates, setDates, onBook, onLightbox }) {
+const s=site.settings; const heroVideo=s.hero_video?.trim() || '/video1.mp4'; const rooms=site.rooms; const gallery=site.media.some(m=>m.type==='image')?site.media.filter(m=>m.type==='image').map(m=>m.url):[img.hero,img.exterior,img.about,img.garden,img.dining];
 return <>
-<section id="home" className="hero"><div className="hero-slides">{slides.map((url,i)=><div key={i} className={'hero-slide '+(i===slide?'active':'')} style={{backgroundImage:`url("${url}")`}}/>)}{s.hero_video&&<video className="hero-video" src={s.hero_video} autoPlay muted loop playsInline/>}</div><div className="hero-shade"/><div className="hero-inner"><div className="hero-copy"><div className="eyebrow light"><span/> Queenswood Cottage <span/></div><h1>{s.hero_title||'Welcome to Queenswood Cottage'}</h1><p>{s.hero_subtitle||'Experience timeless Sri Lankan charm with modern comfort in a serene tropical setting.'}</p></div><a href="/about" className="watch-link hero-story-btn"><span className="play-circle"><Play size={15} fill="currentColor"/></span> Discover Our Story</a></div><div className="hero-arrows"><button aria-label="Previous slide" onClick={()=>setSlide((slide+2)%3)}><ChevronLeft/></button><button aria-label="Next slide" onClick={()=>setSlide((slide+1)%3)}><ChevronRight/></button></div><div className="hero-dots">{slides.map((_,i)=><button aria-label={'Go to slide '+(i+1)} className={slide===i?'active':''} onClick={()=>setSlide(i)} key={i}/>)}</div><div className="booking-bar booking-glass-card"><label><CalendarDays/><span><small>Check-in</small><input type="date" aria-label="Check-in date" min={new Date().toISOString().slice(0,10)} value={dates.check_in} onChange={e=>setDates({...dates,check_in:e.target.value})}/></span></label><label><CalendarDays/><span><small>Check-out</small><input type="date" aria-label="Check-out date" min={dates.check_in||new Date().toISOString().slice(0,10)} value={dates.check_out} onChange={e=>setDates({...dates,check_out:e.target.value})}/></span></label><label><Users/><span><small>Guests</small><select aria-label="Guests" value={dates.guests} onChange={e=>setDates({...dates,guests:e.target.value})}>{[1,2,3,4,5,6,7,8].map(n=><option value={n} key={n}>{n} {n===1?'Guest':'Guests'}</option>)}</select></span></label><button className="gold-btn check-btn" onClick={()=>onBook()}>Check Availability <ArrowRight size={17}/></button></div></section>
+<section id="home" className="hero"><video
+  key={heroVideo}
+  className="hero-video"
+  src={heroVideo}
+  autoPlay
+  muted
+  loop
+  playsInline
+  aria-hidden="true"
+  onPlaying={event => event.currentTarget.classList.add('is-playing')}
+  onError={event => event.currentTarget.classList.remove('is-playing')}
+/><div className="hero-shade"/><div className="hero-inner"><div className="hero-copy"><div className="eyebrow light"><span/> Queenswood Cottage <span/></div><h1>{s.hero_title||'Welcome to Queenswood Cottage'}</h1><p>{s.hero_subtitle||'Experience timeless Sri Lankan charm with modern comfort in a serene tropical setting.'}</p></div><a href="/about" className="watch-link hero-story-btn"><span className="play-circle"><Play size={15} fill="currentColor"/></span> Discover Our Story</a></div><div className="booking-bar booking-glass-card"><label><CalendarDays/><span><small>Check-in</small><input type="date" aria-label="Check-in date" min={new Date().toISOString().slice(0,10)} value={dates.check_in} onChange={e=>setDates({...dates,check_in:e.target.value})}/></span></label><label><CalendarDays/><span><small>Check-out</small><input type="date" aria-label="Check-out date" min={dates.check_in||new Date().toISOString().slice(0,10)} value={dates.check_out} onChange={e=>setDates({...dates,check_out:e.target.value})}/></span></label><label><Users/><span><small>Guests</small><select aria-label="Guests" value={dates.guests} onChange={e=>setDates({...dates,guests:e.target.value})}>{[1,2,3,4,5,6,7,8].map(n=><option value={n} key={n}>{n} {n===1?'Guest':'Guests'}</option>)}</select></span></label><button className="gold-btn check-btn" onClick={()=>onBook()}>Check Availability <ArrowRight size={17}/></button></div></section>
 <section className="hotel-highlights" aria-label="Hotel highlights">
   <div className="amenities features-desktop">
     <div><Landmark/><span>Colonial Heritage<br/>Architecture</span></div>
