@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { X } from 'lucide-react';
 import { request } from './lib/api';
-import { fallbackRooms, img } from './lib/data';
+import { fallbackRooms, img, replaceLegacyPhoto } from './lib/data';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import BookingModal from './components/BookingModal';
@@ -28,10 +28,11 @@ function App() {
   const [dates, setDates] = useState({ check_in: '', check_out: '', guests: 2 });
 
   useEffect(() => {
-    request('/api/public').then(data => setSite({ ...data, rooms: Array.isArray(data.rooms) && data.rooms.length ? data.rooms : fallbackRooms, media: Array.isArray(data.media) ? data.media : [], reviews: Array.isArray(data.reviews) ? data.reviews : [], settings: data.settings || {} })).catch(() => {});
+    request('/api/public').then(data => setSite({ ...data, rooms: Array.isArray(data.rooms) && data.rooms.length ? data.rooms.map(room => ({ ...room, image_url: replaceLegacyPhoto(room.image_url) })) : fallbackRooms, media: Array.isArray(data.media) ? data.media : [], reviews: Array.isArray(data.reviews) ? data.reviews : [], settings: { ...data.settings, hero_image: replaceLegacyPhoto(data.settings?.hero_image) } })).catch(() => {});
   }, []);
   useEffect(() => {
     const handler = () => setScrolled(window.scrollY > 40);
+    handler();
     window.addEventListener('scroll', handler, { passive: true });
     return () => window.removeEventListener('scroll', handler);
   }, []);
@@ -59,7 +60,7 @@ function App() {
   const onBook = () => setBook(true);
   const gallery = site.media.some(m => m.type === 'image')
     ? site.media.filter(m => m.type === 'image').map(m => m.url)
-    : [img.hero, img.pool, img.about, img.garden, img.dining, ...fallbackRooms.map(r => r.image_url)];
+    : [img.hero, img.exterior, img.about, img.garden, img.dining, ...fallbackRooms.map(r => r.image_url)];
   const pages = {
     '/': <Home site={site} slide={slide} setSlide={setSlide} dates={dates} setDates={setDates} onBook={onBook} onLightbox={setLightbox} />,
     '/about': <About />,

@@ -5,6 +5,6 @@ import { img } from '../lib/data';
 
 export default function Gallery({gallery, onLightbox, site}) {
   return (
-    <section id="gallery" className="section gallery-section"><Reveal><div className="section-heading"><div className="section-label">CAPTURED MOMENTS</div><h2>Discover Our Gallery</h2></div></Reveal><div className="gallery-grid">{gallery.slice(0,6).map((url,i)=><button className={'gallery-item gallery-'+i} onClick={()=>onLightbox(url)} key={url+i} aria-label={'View gallery image '+(i+1)}><img src={url} alt={'Heritage hotel gallery '+(i+1)} loading="lazy"/><span><ArrowUpRight size={25}/></span></button>)}</div>{site.media.filter(m=>m.type==='video').map(m=><video key={m.id} src={m.url} controls className="gallery-video"/>)}</section>
+    <section id="gallery" className="section gallery-section"><Reveal><div className="section-heading"><div className="section-label">CAPTURED MOMENTS</div><h2>Discover Our Gallery</h2></div></Reveal><div className="gallery-grid">{gallery.slice(0,6).map((url,i)=><button className={'gallery-item gallery-'+i} onClick={()=>onLightbox(url)} key={url+i} aria-label={'View gallery image '+(i+1)}><img src={url} alt={'Queenswood Cottage gallery '+(i+1)} loading="lazy"/><span><ArrowUpRight size={25}/></span></button>)}</div>{site.media.filter(m=>m.type==='video').map(m=><video key={m.id} src={m.url} controls className="gallery-video"/>)}</section>
   );
 }

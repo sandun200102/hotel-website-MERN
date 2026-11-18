@@ -1,4 +1,4 @@
-# Ceylon Heritage — Hotel Booking Website
+# Queenswood Cottage — Hotel Booking Website
 
 React + Vite + Tailwind CSS frontend, Express/Node API, Supabase PostgreSQL + Storage. This uses Supabase instead of MongoDB as requested.
 
